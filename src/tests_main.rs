@@ -354,7 +354,11 @@ fn test_policy_min_max_length_violations() {
     );
 
     // Too long: 25 lines
-    let long_content: String = (0..25).map(|i| format!("line{i}\n")).collect();
+    use std::fmt::Write as _;
+    let mut long_content = String::new();
+    for i in 0..25 {
+        writeln!(long_content, "line{i}").unwrap();
+    }
     let long_violations =
         collect_policy_violations_for_content(&rule, "docs/long.md", &long_content);
     assert!(
@@ -1425,7 +1429,7 @@ fn test_precision_at_k() {
         "d.md".to_string(),
         "e.md".to_string(),
     ];
-    let relevant: HashSet<String> = ["a.md", "c.md"].iter().map(|s| s.to_string()).collect();
+    let relevant: HashSet<String> = ["a.md", "c.md"].iter().map(ToString::to_string).collect();
 
     assert_eq!(precision_at_k(&ranked, &relevant, 5), 0.4);
     assert_eq!(precision_at_k(&ranked, &relevant, 1), 1.0);
@@ -1436,7 +1440,7 @@ fn test_precision_at_k() {
 #[test]
 fn test_recall_at_k() {
     let ranked = vec!["a.md".to_string(), "b.md".to_string(), "c.md".to_string()];
-    let relevant: HashSet<String> = ["a.md", "c.md"].iter().map(|s| s.to_string()).collect();
+    let relevant: HashSet<String> = ["a.md", "c.md"].iter().map(ToString::to_string).collect();
 
     assert_eq!(recall_at_k(&ranked, &relevant, 3), 1.0);
     assert_eq!(recall_at_k(&ranked, &relevant, 1), 0.5);
@@ -1452,15 +1456,15 @@ fn test_reciprocal_rank() {
     let ranked = vec!["a.md".to_string(), "b.md".to_string(), "c.md".to_string()];
 
     // Relevant at rank 1
-    let rel1: HashSet<String> = ["a.md"].iter().map(|s| s.to_string()).collect();
+    let rel1: HashSet<String> = ["a.md"].iter().map(ToString::to_string).collect();
     assert_eq!(reciprocal_rank(&ranked, &rel1), 1.0);
 
     // Relevant at rank 2
-    let rel2: HashSet<String> = ["b.md"].iter().map(|s| s.to_string()).collect();
+    let rel2: HashSet<String> = ["b.md"].iter().map(ToString::to_string).collect();
     assert_eq!(reciprocal_rank(&ranked, &rel2), 0.5);
 
     // No match
-    let no_match: HashSet<String> = ["z.md"].iter().map(|s| s.to_string()).collect();
+    let no_match: HashSet<String> = ["z.md"].iter().map(ToString::to_string).collect();
     assert_eq!(reciprocal_rank(&ranked, &no_match), 0.0);
 }
 
@@ -1468,7 +1472,7 @@ fn test_reciprocal_rank() {
 fn test_ndcg_at_k() {
     // Perfect ranking: both relevant docs at positions 0 and 1
     let perfect = vec!["a.md".to_string(), "b.md".to_string(), "c.md".to_string()];
-    let relevant: HashSet<String> = ["a.md", "b.md"].iter().map(|s| s.to_string()).collect();
+    let relevant: HashSet<String> = ["a.md", "b.md"].iter().map(ToString::to_string).collect();
     assert_eq!(ndcg_at_k(&perfect, &relevant, 3), 1.0);
 
     // Bad ranking: relevant docs at end
@@ -1496,7 +1500,7 @@ fn test_compute_ranking_metrics() {
         "d.md".to_string(),
         "e.md".to_string(),
     ];
-    let relevant: HashSet<String> = ["a.md", "c.md"].iter().map(|s| s.to_string()).collect();
+    let relevant: HashSet<String> = ["a.md", "c.md"].iter().map(ToString::to_string).collect();
 
     let metrics = compute_ranking_metrics(&ranked, &relevant, &[3, 5]);
     assert_eq!(metrics.precision_at_k.len(), 2);
