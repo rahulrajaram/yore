@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.8.2
+- Update dependencies: `colored` 2 → 3, `toml` 0.8 → 1, and replace the
+  unmaintained `serde_yaml` 0.9 with `serde_yaml_ng` 0.10 under the same
+  `serde_yaml` import name. The lockfile refresh also picks up `clap`
+  4.6.10, `regex` 1.13.2, `ignore` 0.4.35, `globset` 0.4.22, and other
+  patch-level updates.
+- Update GitHub Actions used by CI: `actions/checkout` v4 → v7,
+  `actions/cache` v4 → v6, `actions/upload-artifact` v4 → v7, and
+  `marocchino/sticky-pull-request-comment` v2 → v3.
+- Fix `clippy::pedantic` option-mapping lints (`map(..).unwrap_or_default()`
+  → `map_or_else`) so the tree builds warning-free on Rust 1.97 and newer.
+  No CLI argument, output-format, or on-disk index-format changes.
+
 ## 0.8.1
 - Fix `yore build --exclude` so patterns are actually applied to exclude
   files from the index. The previous implementation fed each pattern to the
