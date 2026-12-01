@@ -789,7 +789,7 @@ pub(crate) fn cmd_eval(
                 let expected: Vec<String> = questions
                     .iter()
                     .find(|q| q.id == r.id)
-                    .map_or_default(|q| q.expect.clone());
+                    .map_or_else(Vec::new, |q| q.expect.clone());
                 let digest_lower = r.digest.to_lowercase();
                 let found: Vec<String> = expected
                     .iter()
