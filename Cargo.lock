@@ -615,7 +615,7 @@ checksum = "8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef"
 
 [[package]]
 name = "yore-cli"
-version = "0.8.1"
+version = "0.8.2"
 dependencies = [
  "ahash",
  "clap",
