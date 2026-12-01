@@ -132,8 +132,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
                 let external_paths: Vec<String> = config
                     .as_ref()
                     .and_then(|c| c.external.as_ref())
-                    .map(|e| e.repos.iter().map(|r| r.path.clone()).collect())
-                    .unwrap_or_default();
+                    .map_or_default(|e| e.repos.iter().map(|r| r.path.clone()).collect());
                 let link_result =
                     run_link_check(&index_path, None, include_summary, false, &external_paths)?;
                 combined.links = Some(link_result);
@@ -404,8 +403,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             let external_paths: Vec<String> = config
                 .as_ref()
                 .and_then(|c| c.external.as_ref())
-                .map(|e| e.repos.iter().map(|r| r.path.clone()).collect())
-                .unwrap_or_default();
+                .map_or_default(|e| e.repos.iter().map(|r| r.path.clone()).collect());
             cmd_check_links(
                 &index_path,
                 json,
