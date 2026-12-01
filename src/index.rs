@@ -316,9 +316,7 @@ pub fn index_file(path: &Path) -> Result<(FileEntry, DocumentMetrics), Box<dyn s
             headings.push(Heading {
                 line: i + 1,
                 level: caps.get(1).map_or(1, |m| m.as_str().len()),
-                text: caps
-                    .get(2)
-                    .map_or_default(|m| m.as_str().to_string()),
+                text: caps.get(2).map_or_default(|m| m.as_str().to_string()),
             });
         }
     }
@@ -331,12 +329,8 @@ pub fn index_file(path: &Path) -> Result<(FileEntry, DocumentMetrics), Box<dyn s
         for caps in link_re.captures_iter(line) {
             links.push(Link {
                 line: i + 1,
-                text: caps
-                    .get(1)
-                    .map_or_default(|m| m.as_str().to_string()),
-                target: caps
-                    .get(2)
-                    .map_or_default(|m| m.as_str().to_string()),
+                text: caps.get(1).map_or_default(|m| m.as_str().to_string()),
+                target: caps.get(2).map_or_default(|m| m.as_str().to_string()),
             });
         }
     }
