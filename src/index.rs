@@ -89,8 +89,8 @@ pub fn cmd_build(
         let ext = path
             .extension()
             .and_then(|e| e.to_str())
-            .map(str::to_lowercase)
-            .unwrap_or_default();
+            .unwrap_or_default()
+            .to_lowercase();
 
         if !extensions.contains(&ext) {
             continue;
@@ -319,8 +319,7 @@ pub fn index_file(path: &Path) -> Result<(FileEntry, DocumentMetrics), Box<dyn s
                 level: caps.get(1).map_or(1, |m| m.as_str().len()),
                 text: caps
                     .get(2)
-                    .map(|m| m.as_str().to_string())
-                    .unwrap_or_default(),
+                    .map_or_else(String::new, |m| m.as_str().to_string()),
             });
         }
     }
@@ -335,12 +334,10 @@ pub fn index_file(path: &Path) -> Result<(FileEntry, DocumentMetrics), Box<dyn s
                 line: i + 1,
                 text: caps
                     .get(1)
-                    .map(|m| m.as_str().to_string())
-                    .unwrap_or_default(),
+                    .map_or_else(String::new, |m| m.as_str().to_string()),
                 target: caps
                     .get(2)
-                    .map(|m| m.as_str().to_string())
-                    .unwrap_or_default(),
+                    .map_or_else(String::new, |m| m.as_str().to_string()),
             });
         }
     }
